@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "BrewLedger",
+    "slug": "brewledger",
+    "scheme": "brewledger",
+    "sdkVersion": "51.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Venue {
+  id           String   @id @default(cuid())
+  name         String
+  geo          String?
+  timezone     String?
+  posProvider  String?
+  lastUpdateAt DateTime?
+  freshness    Float    @default(0)
+  taps         Tap[]
+}
+
+model Tap {
+  id        String   @id @default(cuid())
+  venueId   String
+  beerId    String
+  price     Decimal?
+  sizeOz    Int?
+  status    TapStatus @default(ON)
+  updatedAt DateTime  @updatedAt
+  source    TapSource
+  Venue     Venue     @relation(fields: [venueId], references: [id])
+}
+
+enum TapStatus { ON KICKED GUEST }
+enum TapSource { POS OCR CSV MANUAL COMMUNITY }

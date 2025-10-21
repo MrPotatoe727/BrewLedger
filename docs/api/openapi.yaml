@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: BrewLedger API
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      responses:
+        '200':
+          description: OK
+  /v1/venues/nearby:
+    get:
+      parameters:
+        - name: lat
+          in: query
+          schema: { type: number }
+        - name: lon
+          in: query
+          schema: { type: number }
+      responses:
+        '200':
+          description: Nearby venues
+  /v1/venues/{id}/taps:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Venue taps
+  /v1/checkins:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Check-in created
